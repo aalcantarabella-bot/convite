@@ -1,0 +1,111 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 AppleColorEmoji;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="pt-BR">\
+<head>\
+  <meta charset="UTF-8">\
+  <title>Confirma\'e7\'e3o de Presen\'e7a</title>\
+  <style>\
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap');\
+\
+    body \{\
+      margin: 0;\
+      height: 100vh;\
+      display: flex;\
+      justify-content: center;\
+      align-items: center;\
+      background: url("fundo-convite.png") no-repeat center center;\
+      background-size: cover;\
+      font-family: 'Poppins', sans-serif;\
+    \}\
+\
+    .formulario \{\
+      background: rgba(255, 255, 255, 0.85);\
+      border-radius: 15px;\
+      padding: 25px;\
+      width: 320px;\
+      text-align: center;\
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);\
+    \}\
+\
+    h1 \{\
+      font-family: 'Great Vibes', cursive;\
+      font-size: 2em;\
+      color: #b08d57;\
+      margin-bottom: 15px;\
+    \}\
+\
+    input, select, button \{\
+      width: 100%;\
+      padding: 12px;\
+      margin: 8px 0;\
+      border: 1px solid #ddd;\
+      border-radius: 10px;\
+      font-size: 14px;\
+    \}\
+\
+    button \{\
+      background: #b08d57;\
+      color: white;\
+      font-weight: bold;\
+      border: none;\
+      cursor: pointer;\
+      transition: 0.3s;\
+    \}\
+\
+    button:hover \{\
+      background: #96703f;\
+    \}\
+\
+    .msg \{\
+      margin-top: 12px;\
+      font-size: 14px;\
+      color: green;\
+      display: none;\
+    \}\
+  </style>\
+</head>\
+<body>\
+  <div class="formulario">\
+    <h1>Confirma\'e7\'e3o de Presen\'e7a</h1>\
+    <form id="form">\
+      <input type="text" name="nome" placeholder="Digite seu nome" required>\
+      <select name="acompanhantes" required>\
+        <option value="">N\'famero de acompanhantes</option>\
+        <option value="0">Nenhum</option>\
+        <option value="1">1</option>\
+        <option value="2">2</option>\
+        <option value="3+">3 ou mais</option>\
+      </select>\
+      <button type="submit">Confirmar Presen\'e7a</button>\
+    </form>\
+    <p class="msg">
+\f1 \uc0\u10024 
+\f0  Obrigado! Sua presen\'e7a foi confirmada! 
+\f1 \uc0\u10024 
+\f0 </p>\
+  </div>\
+\
+  <script>\
+    const scriptURL = "COLE_AQUI_SUA_URL_DO_SCRIPT";\
+    const form = document.getElementById('form');\
+    const msg = document.querySelector('.msg');\
+\
+    form.addEventListener('submit', e => \{\
+      e.preventDefault();\
+      fetch(scriptURL, \{ method: 'POST', body: new FormData(form)\})\
+        .then(response => \{\
+          msg.style.display = 'block';\
+          form.reset();\
+        \})\
+        .catch(error => alert('Erro ao enviar confirma\'e7\'e3o'));\
+    \});\
+  </script>\
+</body>\
+</html>\
+}
